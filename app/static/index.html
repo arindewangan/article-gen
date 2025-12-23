@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connections - Blog Automation</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/" class="brand">Universal Blog Agent</a>
+        <div class="nav-links">
+            <a href="/static/profiles.html" class="active">Connections</a>
+            <a href="/static/post.html">Create Post</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- New Profile Card -->
+        <div class="card">
+            <h2 class="section-title">New Website Connection</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="p_name">Profile Name</label>
+                    <input type="text" id="p_name" placeholder="e.g. Corporate Blog" required>
+                    <div class="helper-text">A friendly name for you to identify this connection.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="p_url">Website URL</label>
+                    <input type="url" id="p_url" placeholder="https://example.com" required>
+                    <div class="helper-text">The public homepage of your website.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="p_stack">Technology Stack</label>
+                    <select id="p_stack" onchange="toggleStackConfig()">
+                        <option value="">Select Platform...</option>
+                        <option value="wordpress">WordPress</option>
+                        <option value="html">HTML Website (FTP/SFTP)</option>
+                        <option value="custom_api">Custom API / Webhook</option>
+                    </select>
+                </div>
+
+                <!-- WordPress Config -->
+                <div id="config-wordpress" class="stack-config">
+                    <h3>WordPress Credentials</h3>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" class="wp-input" id="wp_user" placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label>Application Password / Password</label>
+                        <input type="password" class="wp-input" id="wp_pass" placeholder="xxxx xxxx xxxx xxxx">
+                        <div class="helper-text">Recommendation: Use an Application Password.</div>
+                    </div>
+                </div>
+
+                <!-- FTP Config -->
+                <div id="config-html" class="stack-config">
+                    <h3>FTP / SFTP Details</h3>
+                    <div class="form-group">
+                        <label>Host</label>
+                        <input type="text" class="ftp-input" id="ftp_host" placeholder="ftp.example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" class="ftp-input" id="ftp_user">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="ftp-input" id="ftp_pass">
+                    </div>
+                    <div class="form-group">
+                        <label>Remote Upload Directory</label>
+                        <input type="text" class="ftp-input" id="ftp_dir" placeholder="/public_html/blog/">
+                        <div class="helper-text">Where should HTML/Images be uploaded?</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Public URL Base for Uploads</label>
+                        <input type="url" class="ftp-input" id="ftp_url_base" placeholder="https://example.com/blog/">
+                    </div>
+                </div>
+
+                <!-- Custom API Config -->
+                <div id="config-custom_api" class="stack-config">
+                    <h3>API / Webhook Configuration</h3>
+                    <div class="form-group">
+                        <label>Auth Header Name (Optional)</label>
+                        <input type="text" class="api-input" id="api_header_key" placeholder="Authorization">
+                    </div>
+                    <div class="form-group">
+                        <label>Auth Header Value / Token (Optional)</label>
+                        <input type="password" class="api-input" id="api_header_val" placeholder="Bearer sk-...">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 2rem;">
+                    <button type="submit" class="btn-primary">Save Connection Profile</button>
+                    <div id="createResult" class="result-box"></div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Existing Profiles List -->
+        <div class="card">
+            <h2 class="section-title">Active Connections</h2>
+            <div id="profilesList">
+                <p>Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        // Init
+        loadProfilesList();
+    </script>
+</body>
+
+</html>

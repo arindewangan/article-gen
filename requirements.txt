@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+requests
+httpx
+jinja2
+python-multipart
+pymongo # Optional, keeping just in case, but focusing on JSON
+openai
+google-generativeai
+paramiko # For FTP/SFTP
+sqlalchemy # For SQL injection support
+mysql-connector-python
+psycopg2-binary
